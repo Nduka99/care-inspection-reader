@@ -97,6 +97,16 @@ In return, Qwen flags half as many sections scored 3 and none scored 4. Both mod
 same 3 shortfall sections, and read by hand, their text describes no shortfall: the score rests on
 evidence the page does not show.
 
+In a follow-up cross-model study on a stratified 52-section hard development slice (all shortfalls
+missed by either 4B model, 28 flagged Good or Outstanding sections, and 20 balanced controls),
+larger local models (Qwen4-35B-A3B and Gemma 4 26B-A4B, both without thinking) flagged all 11
+shortfalls stated in text with 0 of 2 Outstanding flags while cutting Good flags sharply against
+Gemma 4 E4B (Qwen4-35B-A3B: 16 of 36 Good sections flagged against 26 of 36, paired exact McNemar
+p = 0.000488). Extended thinking added 3.6× to 6.4× latency without improving accuracy, and the
+three remaining score-2 misses contained entirely positive prose with no shortfall stated in the
+text. Qwen3.5-4B remains the published headline model under the selection rule because it keeps
+the lowest Good-section flag rate within the two-section recall margin.
+
 ## How it works
 
 1. **Sample.** From CQC's care directory with ratings, the home care agencies whose Safe rating was
